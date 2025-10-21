@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday Du'aa — Kaku's Love 💘</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --pink-1: #fff0f4;
+      --pink-2: #ffd3e6;
+      --accent: #ff4d87;
+      --muted: #6b6b6b;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg,var(--pink-1),#fff7fb 160%);
+      color:#222;
+      overflow:hidden;
+    }
+
+    /* container / pages */
+    .site { position:relative; width:100vw; height:100vh; }
+    .page {
+      position:absolute; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      padding:20px; text-align:center;
+      transition: opacity .8s ease, transform .8s ease;
+      opacity:0; pointer-events:none;
+    }
+    .page.active { opacity:1; pointer-events:auto; transform:translateY(0); }
+
+    /* general card */
+    .card {
+      width:100%; max-width:1100px; display:flex; gap:28px; align-items:center; justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    /* ---------- PAGE 1: Cake ---------- */
+    #page1 { background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.7), transparent 20%); }
+
+    .cake-wrap {
+      width:520px; height:520px; display:flex; align-items:center; justify-content:center; position:relative;
+      perspective:1400px;
+    }
+
+    /* big stylized 3D-like cake using layered divs */
+    .cake {
+      width:420px; height:360px; border-radius:20px; position:relative;
+      transform-style:preserve-3d;
+      background: linear-gradient(180deg,#ffd9e7 0%, #ffbfdc 56%, #ffabc6 100%);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.18), inset 0 -6px 18px rgba(255,255,255,0.35);
+      display:flex; align-items:center; justify-content:center; cursor:pointer;
+      transition: transform .35s cubic-bezier(.2,.9,.3,1);
+    }
+    .cake:active{ transform: scale(.995) }
+
+    /* top surface (slightly rotated to give depth) */
+    .cake-top {
+      position:absolute; top:18px; left:50%; transform:translateX(-50%);
+      width:88%; height:140px; border-radius:14px;
+      background: linear-gradient(180deg,#fff8fb, rgba(255,255,255,0.2));
+      display:flex; align-items:center; justify-content:center; z-index:6;
+      box-shadow: inset 0 -6px 18px rgba(0,0,0,0.04);
+    }
+
+    /* heart center */
+    .center-heart {
+      width:180px; height:180px; border-radius:50%;
+      background: radial-gradient(circle at 30% 20%, #ff9fbf, #ff4d87);
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Dancing Script', cursive; font-size:42px; color:#fff;
+      box-shadow: 0 18px 40px rgba(255,77,135,0.25);
+      z-index:8;
+    }
+    .center-heart .txt { letter-spacing:6px; font-weight:700; }
+
+    /* decorative layers */
+    .cake-layer {
+      position:absolute; left:6%; width:88%; height:68px; border-radius:12px;
+      background: linear-gradient(180deg,#ffd0e0,#ffbad4);
+      bottom:40px;
+      box-shadow: inset 0 6px 12px rgba(255,255,255,0.25);
+    }
+
+    .cake-layer-2 { bottom:8px; height:58px; transform:scale(.98) }
+
+    /* candles */
+    .candles { position:absolute; top:-6px; left:50%; transform:translateX(-50%); display:flex; gap:8px; z-index:9; }
+    .candle{ width:10px; height:36px; border-radius:6px; background:linear-gradient(180deg,#ffffff,#ffe6f0); display:flex; align-items:flex-start; justify-content:center; }
+    .flame { width:12px; height:14px; border-radius:50%; background: radial-gradient(circle at 30% 20%, #fff7a6, #ffb84d 60%, #ff7b4d); transform:translateY(-8px); box-shadow:0 8px 18px rgba(255,120,80,0.22); }
+
+    /* slice */
+    .slice {
+      position:absolute; right:34px; top:120px; width:180px; height:220px;
+      background: linear-gradient(180deg,#ffd1e4,#ff9fcb); border-radius:14px;
+      box-shadow: 12px 18px 48px rgba(0,0,0,0.25);
+      transform-origin: left 40%;
+      clip-path: polygon(0 0, 100% 10%, 100% 90%, 0% 100%);
+      opacity:0; z-index:20;
+      transition: transform 1.1s cubic-bezier(.2,.9,.3,1), opacity .5s;
+    }
+    .slice .inner { width:78%; height:76%; margin:auto; border-radius:8px; background:linear-gradient(180deg,#fff7f9,#fff); display:flex; align-items:center; justify-content:center; font-family:'Dancing Script',cursive; font-size:18px; color:var(--accent); }
+
+    /* floating cake emojis */
+    .floaters { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:30; }
+    .floater {
+      position:absolute; width:50px; height:50px; background-image:url('https://i.imgur.com/2r5qV2f.png');
+      background-size:contain; background-repeat:no-repeat; opacity:0.98; transform-origin:center;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(110vh) scale(.8); opacity:0; }
+      10% { opacity:1; }
+      to { transform: translateY(-15vh) scale(1); opacity:0; }
+    }
+
+    /* corner party characters */
+    .char { position:fixed; width:110px; height:110px; z-index:50; background-size:contain; background-repeat:no-repeat; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.16)); }
+    .char.tl { top:14px; left:14px; transform-origin:left top; animation: wiggle 1.6s ease-in-out infinite; }
+    .char.br { bottom:14px; right:14px; transform-origin:right bottom; animation: wiggle 1.6s ease-in-out infinite; animation-delay:.2s; }
+    @keyframes wiggle { 0%{transform:translateY(0)} 50%{transform:translateY(-8px) rotate(-2deg)} 100%{transform:translateY(0)} }
+
+    /* controls / headings */
+    .title {
+      max-width:420px; text-align:left;
+    }
+    .title h1 { margin:0; font-family:'Dancing Script',cursive; font-size:44px; color:var(--accent); }
+    .title p { margin:6px 0 0; color:var(--muted); font-size:15px; }
+
+    .actions { margin-top:18px; display:flex; gap:12px; align-items:center; justify-content:flex-start; }
+    .btn { background:linear-gradient(180deg,#fff,#ffeef5); border-radius:12px; padding:10px 16px; border:1px solid rgba(255,77,135,0.08); cursor:pointer; box-shadow:0 10px 30px rgba(255,77,135,0.06); font-weight:600; }
+
+    /* ---------- PAGE 2: Falling hearts & duaa ---------- */
+    #page2 { background: linear-gradient(180deg,#fff6fb,#fffafc); display:flex; flex-direction:column; gap:12px; align-items:center; justify-content:center; }
+    .hearts { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:15; }
+    .heart {
+      width:36px; height:36px; background-image:url('https://i.imgur.com/6r6w2bJ.png'); background-size:contain; background-repeat:no-repeat;
+      position:absolute; animation: fall linear forwards;
+      opacity:0.95;
+    }
+    @keyframes fall { 0%{ transform:translateY(-25vh) rotate(0deg); opacity:0 } 10%{opacity:1} 100%{ transform:translateY(120vh) rotate(360deg); opacity:0.95 } }
+
+    .duaa {
+      z-index:20; font-family:'Dancing Script',cursive; font-size:56px; color:var(--accent);
+      text-shadow: 0 12px 30px rgba(255,77,135,0.12);
+    }
+    .duaa-sub { font-size:18px; color:#555; max-width:760px; margin-top:8px; }
+
+    /* ---------- PAGE 3: Wishes ---------- */
+    #page3 { display:flex; align-items:center; justify-content:center; padding:28px; }
+    .wishes {
+      width:100%; max-width:900px; background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.98));
+      padding:22px; border-radius:16px; box-shadow:0 28px 60px rgba(0,0,0,0.08); text-align:left;
+      line-height:1.6; font-size:18px; color:#222;
+    }
+    .wishes h2 { font-family:'Dancing Script',cursive; color:var(--accent); margin:0 0 8px 0; font-size:34px; }
+    .final { margin-top:12px; font-family:'Dancing Script',cursive; color:var(--accent); font-size:22px; text-align:center; }
+
+    /* responsive */
+    @media (max-width:880px){
+      .card{ gap:14px; }
+      .cake-wrap{ width:420px; height:420px; }
+      .cake{ width:360px; height:300px }
+      .center-heart{ width:150px; height:150px; font-size:34px }
+      .title h1{ font-size:36px }
+      .duaa { font-size:40px }
+    }
+    @media (max-width:520px){
+      .card{ flex-direction:column-reverse; }
+      .cake-wrap{ width:360px; height:360px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <!-- PAGE 1 -->
+    <section id="page1" class="page active" aria-label="Cake page">
+      <div class="card">
+        <div style="max-width:480px; text-align:left;" class="title">
+          <h1>Happy Birthday Du'aa 💖</h1>
+          <p>Tap the cake to cut a slice — enjoy the moment. Music will start automatically (browser permitting).</p>
+          <div class="actions">
+            <button class="btn" id="resetBtn" style="display:none">Reset Cake</button>
+            <button class="btn" id="nextBtn" style="display:none">Next</button>
+          </div>
+        </div>
+
+        <div class="cake-wrap" aria-hidden="false">
+          <div class="cake" id="cake" role="button" tabindex="0" title="Tap to cut the cake">
+            <div class="cake-top">
+              <div class="candles" aria-hidden="true">
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+              </div>
+            </div>
+
+            <div class="center-heart" aria-hidden="true"><div class="txt">H♡D</div></div>
+
+            <div class="cake-layer"></div>
+            <div class="cake-layer cake-layer-2"></div>
+
+            <div class="slice" id="slice">
+              <div class="inner">For You 💝</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- floaters -->
+      <div class="floaters" id="floaters"></div>
+
+      <!-- corner chars -->
+      <div class="char tl" style="background-image:url('https://i.imgur.com/gK9J6Qv.gif');" aria-hidden="true"></div>
+      <div class="char br" style="background-image:url('https://i.imgur.com/gK9J6Qv.gif');" aria-hidden="true"></div>
+
+      <!-- audio via YouTube (hidden) -->
+      <!-- Using YouTube embed for "Perfect - Ed Sheeran" (video id 2Vv-BfVoq4g). The IFrame API will attempt play/unmute. -->
+      <div id="yt-player" style="position:fixed; left:-10000px; width:1px; height:1px; overflow:hidden;"></div>
+
+      <!-- small slice sound (click feedback) -->
+      <audio id="sliceSound" preload="auto">
+        <source src="https://www.soundjay.com/human/sounds/scissors-1.mp3" type="audio/mpeg">
+      </audio>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section id="page2" class="page" aria-label="Duaa page">
+      <div class="hearts" id="hearts"></div>
+
+      <div style="z-index:20">
+        <div class="duaa">Happy Birthday Du'aa 🫶</div>
+        <div class="duaa-sub">May your day be filled with love and soft, beautiful moments — every note of this day dedicated to you.</div>
+        <div style="margin-top:18px;">
+          <button class="btn" id="toPage3">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section id="page3" class="page" aria-label="Wishes page">
+      <div class="wishes" role="article">
+        <h2>Lovely Wishes</h2>
+        <p><strong>Dear Du'aa,</strong></p>
+        <p>On your special day, I'm sending a pocketful of smiles, a handful of warm hugs, and a whole lot of love. May every wish you whisper today echo as a blessing tomorrow.</p>
+        <p>May your heart always find reasons to smile, may your life be filled with laughter and little happy surprises. Enjoy the cake, the music, and every lovely moment.</p>
+
+        <div class="final">Kaku ki taraf se dher saara pyaar 💘</div>
+
+        <div style="margin-top:18px; display:flex; gap:12px; justify-content:center;">
+          <button class="btn" id="restartBtn">Play Again</button>
+          <a class="btn" id="openSong" href="https://www.youtube.com/watch?v=2Vv-BfVoq4g" target="_blank" rel="noopener">Open Song on YouTube</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* ------------------ Functional JS ------------------ */
+    const page1 = document.getElementById('page1'), page2 = document.getElementById('page2'), page3 = document.getElementById('page3');
+    const cake = document.getElementById('cake'), slice = document.getElementById('slice');
+    const nextBtn = document.getElementById('nextBtn'), resetBtn = document.getElementById('resetBtn');
+    const floaters = document.getElementById('floaters');
+    const sliceSound = document.getElementById('sliceSound');
+
+    // show page helper
+    function showPage(n){
+      page1.classList.remove('active'); page2.classList.remove('active'); page3.classList.remove('active');
+      if(n===1) page1.classList.add('active');
+      if(n===2) page2.classList.add('active');
+      if(n===3) page3.classList.add('active');
+    }
+
+    // spawn floating cake emojis
+    function spawnFloaters(n=10){
+      floaters.innerHTML='';
+      for(let i=0;i<n;i++){
+        const el = document.createElement('div'); el.className='floater';
+        el.style.left = (5 + Math.random()*90) + 'vw';
+        el.style.bottom = (-10 - Math.random()*40) + 'vh';
+        const s = 36 + Math.random()*40;
+        el.style.width = s + 'px'; el.style.height = s + 'px';
+        el.style.animationDuration = (7 + Math.random()*9) + 's';
+        el.style.animationDelay = (Math.random()*2) + 's';
+        floaters.appendChild(el);
+      }
+    }
+    spawnFloaters(12);
+
+    // cake cut interaction
+    let cutDone=false;
+    cake.addEventListener('click', doCut);
+    cake.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') doCut(); });
+    function doCut(){
+      if(cutDone) return;
+      cutDone=true;
+
+      // tiny press effect
+      cake.style.transform='scale(.985)';
+      setTimeout(()=> cake.style.transform='scale(1)',180);
+
+      // play slice sound
+      try { sliceSound.currentTime=0; sliceSound.play().catch(()=>{}); }catch(e){}
+
+      // show slice & animate out
+      slice.style.opacity=1;
+      slice.style.transform='rotate(0deg) translateX(0) translateY(0)';
+      setTimeout(()=> {
+        slice.style.transform='rotate(-18deg) translateX(200px) translateY(-18px) scale(.98)';
+      }, 150);
+
+      // offset heart a bit
+      const heart = cake.querySelector('.center-heart');
+      heart.style.transform='translateX(-12px)';
+
+      // show controls
+      setTimeout(()=> {
+        nextBtn.style.display='inline-block';
+        resetBtn.style.display='inline-block';
+      }, 1200);
+
+      // attempt to unmute/play YT if blocked
+      try { if(typeof player !== 'undefined' && player.playVideo) { player.unMute(); player.playVideo(); } } catch(e){}
+    }
+
+    resetBtn.addEventListener('click', ()=>{
+      cutDone=false;
+      slice.style.opacity=0;
+      slice.style.transform='rotate(0deg) translateX(0) translateY(0)';
+      nextBtn.style.display='none';
+      resetBtn.style.display='none';
+      const heart = cake.querySelector('.center-heart');
+      heart.style.transform='translateX(0)';
+      spawnFloaters(10);
+    });
+
+    // next button behavior
+    nextBtn.addEventListener('click', ()=>{
+      showPage(2);
+      startHearts();
+    });
+
+    // page2 -> page3
+    document.getElementById('toPage3').addEventListener('click', ()=>{
+      showPage(3);
+    });
+
+    // restart
+    document.getElementById('restartBtn').addEventListener('click', ()=>{
+      showPage(1);
+      resetBtn.click();
+      // try to play again
+      try { if(typeof player !== 'undefined') { player.playVideo(); player.unMute(); } } catch(e){}
+    });
+
+    /* ---------- hearts falling on page 2 ---------- */
+    let heartTimers = [];
+    function startHearts(){
+      const layer = document.getElementById('hearts');
+      layer.innerHTML='';
+      clearHearts();
+      // spawn many hearts over time
+      for(let i=0;i<36;i++){
+        const t = setTimeout(()=> {
+          const d = document.createElement('div'); d.className='heart';
+          d.style.left = (Math.random()*92) + 'vw';
+          const size = 18 + Math.random()*40;
+          d.style.width = size + 'px'; d.style.height = size + 'px';
+          d.style.animationDuration = (5 + Math.random()*6) + 's';
+          layer.appendChild(d);
+          setTimeout(()=> d.remove(), 12000);
+        }, i*220 + Math.random()*800);
+        heartTimers.push(t);
+      }
+    }
+    function clearHearts(){ heartTimers.forEach(t=>clearTimeout(t)); heartTimers=[]; }
+
+    // accessibility: initial page
+    window.addEventListener('load', ()=> showPage(1) );
+
+    /* --------- YouTube IFrame API for autoplay attempt ---------
+       Note: Many browsers block autoplay with sound. This script tries to:
+        - create a hidden YT player
+        - request autoplay & unmute via API
+       If browser blocks, user can open link manually via "Open Song on YouTube" button on Page 3.
+    ------------------------------------------------------------ */
+    // 1) load API
+    (function loadYT(){
+      var tag = document.createElement('script');
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.body.appendChild(tag);
+    })();
+
+    let player;
+    function onYouTubeIframeAPIReady(){
+      player = new YT.Player('yt-player', {
+        height: '1', width: '1',
+        videoId: '2Vv-BfVoq4g', // Ed Sheeran - Perfect
+        playerVars: {
+          autoplay: 1,
+          controls: 0,
+          loop: 1,
+          playlist: '2Vv-BfVoq4g',
+          modestbranding: 1,
+          rel: 0,
+          fs: 0,
+          playsinline: 1
+        },
+        events: {
+          onReady: function(e){
+            // try to play & unmute
+            try {
+              e.target.mute(); // try muted start (improves autoplay success)
+              e.target.playVideo().catch(()=>{});
+              // after short delay try unmuting (may be blocked)
+              setTimeout(()=> { try{ e.target.unMute(); e.target.playVideo().catch(()=>{}); }catch(err){} }, 800);
+            } catch(err){}
+          },
+          onStateChange: function(ev){
+            // if user later interacts (click on cake), try to unmute again
+            if(ev.data === YT.PlayerState.PLAYING){
+              // nothing for now
+            }
+          }
+        }
+      });
+    }
+
+    // extra attempt: when user first interacts anywhere, unmute player
+    document.addEventListener('click', function handler(){
+      try { if(player && player.unMute) { player.unMute(); player.playVideo(); } } catch(e){}
+      // remove after first
+      document.removeEventListener('click', handler);
+    }, {once:true});
+
+    // small UX: reveal Next button after short idle if not cut
+    setTimeout(()=> { if(!cutDone) { /* no-op - user can tap cake */ } }, 2200);
+  </script>
+</body>
+</html>
